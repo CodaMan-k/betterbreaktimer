@@ -1,0 +1,84 @@
+[package]
+name = "breaktimer"
+version = "0.1.0"
+edition = "2021"
+description = "Native macOS Rust rewrite of BreakTimer"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+objc2 = "0.6"
+block2 = "0.6"
+objc2-foundation = { version = "0.3", features = [
+    "NSString",
+    "NSData",
+    "NSDate",
+    "NSTimer",
+    "NSRunLoop",
+    "NSArray",
+    "NSDictionary",
+    "NSAttributedString",
+    "NSGeometry",
+    "NSNotification",
+    "NSObject",
+    "NSRange",
+    "NSThread",
+    "NSValue",
+    "block2",
+] }
+objc2-app-kit = { version = "0.3", features = [
+    "NSApplication",
+    "NSAttributedString",
+    "NSRunningApplication",
+    "NSStatusBar",
+    "NSStatusItem",
+    "NSStatusBarButton",
+    "NSMenu",
+    "NSMenuItem",
+    "NSWindow",
+    "NSPanel",
+    "NSScreen",
+    "NSView",
+    "NSControl",
+    "NSButton",
+    "NSTextField",
+    "NSText",
+    "NSTextView",
+    "NSScrollView",
+    "NSClipView",
+    "NSSwitch",
+    "NSSlider",
+    "NSPopUpButton",
+    "NSColorWell",
+    "NSTabView",
+    "NSTabViewItem",
+    "NSBox",
+    "NSAlert",
+    "NSSound",
+    "NSImage",
+    "NSImageRep",
+    "NSBitmapImageRep",
+    "NSColor",
+    "NSFont",
+    "NSAnimationContext",
+    "NSBezierPath",
+    "NSGraphics",
+    "NSEvent",
+    "NSResponder",
+    "NSLayoutConstraint",
+    "NSLayoutAnchor",
+    "NSWindowController",
+    "block2",
+    "objc2-quartz-core",
+    "objc2-core-graphics",
+] }
+objc2-quartz-core = { version = "0.3", features = ["CALayer"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+dirs = "7"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
